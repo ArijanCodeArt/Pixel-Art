@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Arijan">
+    <meta name="keywords" content="portofolio, Arijan, Web-projekti, grafiti, Web-dizajn">
+    <meta name="description" content="Ovdje možete pregledavati moje radove">
+    <link rel="stylesheet" href="style.css">
+    <title>Arijan</title>
+</head>
+
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <img src="animacija.gif" alt="Loading..." class="loading-gif">
+    </div>
+
+    <div id="mainContent">
+        <header>
+        </header>
+
+        <main>
+            <section id="home">
+                <div class="text-content-background">
+                    <h1>ARIJAN</h1>
+                    <p>Moje ime je Arijan i tu se nalaze moji radovi.</p>
+                </div>
+            </section>
+
+            <section id="projekti">
+                <div class="text-content-background">
+                    <h2>Moji Projekti</h2>
+                    <div class="projekti">
+                        <span class="Web-projekti" onclick="openModal('modal1')">
+                            <h3>Web projekti</h3>
+                        </span>
+                        <br>
+                        <span class="Programiranje" onclick="openModal('modal2')">
+                            <h3>Programiranje za web</h3>
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="kontakt">
+                <div class="text-content-background">
+                    <h3>Kontakt</h3>
+                    <div class="kontakt-info">
+                        <div class="kontakt-item">
+                            <h4 style="background-color: whitesmoke;">Email</h4>
+                            <p>arijan.savanovic@skole.hr</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <div id="modal1" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('modal1')">&times;</span>
+                <h2>Web Projekti</h2>
+                <div class="modal-body">
+                    <ul class="project-list">
+                        <li><strong><a href="https://arijans.pgsri.hr/otoci/">Kvarnerski otoci</a></strong></li>
+                        <li><strong><a href="https://arijans.pgsri.hr/4/nomadroots">Nomad Roots</a></strong></li>
+                        <li><strong><a href="https://arijans.pgsri.hr/4/galerija/">Nomad Roots - Galerija</a></strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal2" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('modal2')">&times;</span>
+                <h2>Programiranje za Web</h2>
+                <div class="modal-body">
+                    <ul class="project-list">
+                        <li><strong><a href="https://arijans.pgsri.hr/kanye/">Slider</a></strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                const loadingScreen = document.getElementById('loadingScreen');
+                const mainContent = document.getElementById('mainContent');
+
+                if (loadingScreen) {
+                    loadingScreen.style.display = 'none';
+                }
+                if (mainContent) {
+                    mainContent.style.display = 'block';
+                    mainContent.setAttribute('tabindex', '-1');
+                    mainContent.focus();
+                }
+            }, 2000);
+        });
+
+        setTimeout(function () {
+            const loadingScreen = document.getElementById('loadingScreen');
+            const mainContent = document.getElementById('mainContent');
+
+            if (loadingScreen && loadingScreen.style.display !== 'none') {
+                loadingScreen.style.display = 'none';
+            }
+            if (mainContent) {
+                mainContent.style.display = 'block';
+                mainContent.setAttribute('tabindex', '-1');
+                mainContent.focus();
+            }
+        }, 3000);
+
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        window.onclick = function (event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    if (modal.style.display === 'block') {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+        });
+
+        document.querySelectorAll('.menu-bar li').forEach(item => {
+            item.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+                    scrollToSection(sectionId);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
